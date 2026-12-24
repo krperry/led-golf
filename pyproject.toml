@@ -1,6 +1,6 @@
 [project]
 name = "led-golf"
-version = "1.0.0"
+version = "1.0.1"
 description = "Accessible LED golf game for blind and sighted players"
 license = "MIT"
 requires-python = ">=3.10"

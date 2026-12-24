@@ -101,6 +101,29 @@ def test_aims_are_heard_and_said(app):
     assert app.game.club == "wood" and "200 yards" in app.spoken[-1]
 
 
+def test_clubs_are_chosen_and_said_in_every_round(app):
+    for name in ("Nine holes", "Nine holes, challenge", "Eighteen holes",
+                 "Daily challenge", "Two players", "Start the custom round",
+                 "Guided first hole", "Swings"):
+        app.actions()[name]()
+        clubs = app.game.clubs()
+        for _ in clubs:
+            press(app, pygame.K_UP)
+        for club in clubs[1:]:
+            press(app, pygame.K_DOWN)
+            assert app.spoken[-1].startswith(f"{club.capitalize()}, up to")
+        press(app, pygame.K_DOWN)
+        assert app.spoken[-1].startswith(
+            f"There is no shorter club. {clubs[-1].capitalize()}, ")
+
+
+def test_the_arrows_say_why_the_club_stays(app):
+    app.start(Rules(pick_club=False), seed=1)
+    press(app, pygame.K_DOWN)
+    assert app.spoken[-1].startswith(
+        "In this round the game chooses the club. Driver, ")
+
+
 def test_asking_never_changes_the_game(app):
     for course in (SHORT, LONG):
         app.start(Rules(course, wind=course is LONG, pick_club=True), seed=2)

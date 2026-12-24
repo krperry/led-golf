@@ -58,7 +58,7 @@ class Rules:
     players: int = 1
     meter: str = "regular"
     mark: bool = True            # a mark on the meter: this reaches the cup
-    pick_club: bool = False      # the player chooses the club
+    pick_club: bool = True       # the player chooses the club
     wind: bool = False
     tight: bool = False          # the cup forgives less
     limit: int = 5               # strokes over par, then the hole ends
@@ -288,7 +288,7 @@ class Game(Engine):
         clubs = self.clubs()
         place = clubs.index(self.club) + way
         if not self.rules.pick_club or not 0 <= place < len(clubs):
-            self.tell("edge")
+            self.tell("same club", way)
             return
         was_putter = self.putting
         self.club = clubs[place]

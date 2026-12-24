@@ -44,8 +44,9 @@ HELP = [
     "the distance. The ball must get to the cup, but not too fast, or it "
     "runs over. If the green slopes, the ball bends downhill. Press W for "
     "the slope, and aim to the higher side.",
-    "On the long course you choose the club with Up and Down Arrow. A longer "
-    "club goes farther for each light. Wind moves the ball while it flies.",
+    "The game hands you a club that gets there. Up and Down Arrow choose "
+    "another one. A longer club goes farther for each light. On the long "
+    "course, wind moves the ball while it flies.",
     "To ask: H for the hole, L for your lie, D for the cup, C for the club, "
     "B for the scan, W for wind and slope, S for the score, Tab for the "
     "score card, G for everything. Backspace says the last message again. "
@@ -107,7 +108,7 @@ def daily_course(day):
 
 class App(Shell):
     NAME = "LED Golf"
-    VERSION = "1.0.0"                    # keep the same as pyproject.toml
+    VERSION = "1.0.1"                    # keep the same as pyproject.toml
     CHANNELS = {
         "aim": "Aim and power volume", "ball": "Ball volume",
         "ground": "Ground volume", "arcade": "Score volume"}
@@ -119,7 +120,7 @@ class App(Shell):
         "Players": (("1", "2", "3", "4"), "1"),
         "Power climbs": (("slow", "regular", "fast"), "regular"),
         "Bell at the cup's power": (ON_OFF, "on"),
-        "Choose clubs": (("for me", "myself"), "for me"),
+        "Choose clubs": (("myself", "for me"), "myself"),
         "Wind": (ON_OFF, "off"),
         "A hole ends at": (("3 over par", "5 over par", "10 over par"),
                            "5 over par"),
@@ -173,19 +174,17 @@ class App(Shell):
 
         def drill(words, *drills):
             return lambda: self.start(Rules(
-                meter=c["Power climbs"], pick_club=True, drills=drills),
-                words)
+                meter=c["Power climbs"], drills=drills), words)
         today = datetime.date.today()
-        long = {"pick_club": True, "wind": True}
         return {
             "Nine holes": lambda: self.start(Rules(), "", "nine"),
             "Nine holes, challenge": lambda: self.start(
                 Rules(SHORT_HARD, meter="fast", mark=False, tight=True),
                 "Challenge. ", "nine hard"),
             "Eighteen holes": lambda: self.start(
-                Rules(LONG, **long), "", "eighteen"),
+                Rules(LONG, wind=True), "", "eighteen"),
             "Daily challenge": lambda: self.start(
-                Rules(daily_course(today), mark=False, **long),
+                Rules(daily_course(today), mark=False, wind=True),
                 f"Daily challenge for {today:%B} {today.day}. ",
                 seed=today.toordinal()),
             "Two players": lambda: self.start(Rules(players=2),
@@ -343,6 +342,19 @@ class App(Shell):
         self.later = []
         self.play("aim", "club", CLUB_NAMES.index(club))
         self.say(self.club_text())
+
+    def on_same_club(self, way):
+        """There is no other club that way. Say so, and which one it is."""
+        self.later = []
+        self.play("aim", "edge")
+        g = self.game
+        if not g.rules.pick_club:
+            why = "In this round the game chooses the club."
+        elif len(g.clubs()) == 1:
+            why = "This is the only club here."
+        else:
+            why = f"There is no {'longer' if way < 0 else 'shorter'} club."
+        self.say(f"{why} {self.club_text()}")
 
     def on_meter(self, light):
         g = self.game

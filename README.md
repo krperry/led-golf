@@ -47,7 +47,7 @@ way.
 |---|---|
 | Left and Right Arrow | Choose the lane, or turn the aim: 3 degrees at a time, 1 degree on the green |
 | Shift with Left or Right Arrow | Turn the aim 1 degree |
-| Up and Down Arrow | A longer or a shorter club, where you choose the clubs |
+| Up and Down Arrow | A longer or a shorter club, with its name and how far it goes |
 | Space bar | Hold for the power, and let go to swing. After a hole: go on. |
 | Escape | While you hold Space: no swing. Otherwise: stop the game and open the game menu. |
 | B | Scan the ground along your aim: a sound for each light, then the words |
@@ -98,8 +98,11 @@ These are simple rules for a small game, not the official rules of golf.
 | Wedge | 70 yards |
 | Putter, on the green and the short grass beside it | 10 to 120 feet |
 
-The putter fits itself to the distance, so a short putt has small steps. On
-the short course the game takes the shortest club that gets there.
+Before each stroke the game hands you the shortest club that gets there. Up
+and Down Arrow choose another one. In a custom round you can let the game
+choose every time.
+
+The putter fits itself to the distance, so a short putt has small steps.
 
 ## Kinds of rounds
 
@@ -107,8 +110,8 @@ the short course the game takes the shortest club that gets there.
   This is a good first game.
 - **Nine holes, challenge:** more traps, steeper greens, a faster power, a cup
   that forgives less, and no bell.
-- **Eighteen holes:** the long course, par 72. The holes bend, the wind blows,
-  and you choose the clubs.
+- **Eighteen holes:** the long course, par 72. The holes bend and the wind
+  blows.
 - **Daily challenge:** nine holes of the long course, chosen by the date. They
   are the same for everyone on that day. It needs no network.
 - **Two players:** the short course, taking turns.

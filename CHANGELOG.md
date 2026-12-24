@@ -3,6 +3,14 @@
 The version is in `main.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.0.1, 24 December 2026
+
+- Up and Down Arrow now choose the club in every round. On the nine-hole
+  course they only made a sound, and said nothing.
+- The game still hands you a fitting club before each stroke. In a custom
+  round you can let it choose every time.
+- If there is no longer or shorter club, the game says so.
+
 ## 1.0.0, 24 December 2026
 
 The first version. The automatic tests pass, but blind players have not tested

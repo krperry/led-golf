@@ -127,9 +127,10 @@ def test_clubs_that_may_be_used():
 
 
 def test_the_game_may_keep_the_choice_of_clubs():
-    game = Game()
+    game = Game(Rules(pick_club=False))
     game.change_club(1)
-    assert game.club == "driver" and game.take_events() == [("edge",)]
+    assert game.club == "driver" and game.take_events() == [
+        ("same club", 1)]
 
 
 def test_lies_shorten_the_clubs():
