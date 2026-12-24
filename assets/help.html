@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>LED Golf help</title>
+<style>
+:root { color-scheme: light dark; }
+body { max-width: 44rem; margin: 0 auto; padding: 1.5rem;
+       font: 1.125rem/1.6 Arial, Helvetica, sans-serif; }
+h1, h2, h3 { line-height: 1.2; }
+h2 { margin-top: 2.2rem; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid; padding: .45rem .7rem; text-align: left;
+         vertical-align: top; }
+li { margin: .4rem 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>LED Golf help</h1>
+<nav aria-labelledby="contents">
+<h2 id="contents">On this page</h2>
+<ul>
+<li><a href="#start">Start</a></li>
+<li><a href="#how-to-play">How to play</a></li>
+<li><a href="#keys">Keys</a></li>
+<li><a href="#rules">Rules</a></li>
+<li><a href="#clubs">Clubs</a></li>
+<li><a href="#kinds-of-rounds">Kinds of rounds</a></li>
+<li><a href="#settings">Settings</a></li>
+<li><a href="#menus">Menus</a></li>
+<li><a href="#by-ear">Playing LED Golf by ear</a></li>
+</ul>
+</nav>
+<p>Golf in the style of the LED handhelds of the late 1970s. Choose your aim, hold one key for the power, let go, and hear the ball fly, land and roll toward the cup. You can play it entirely by ear. Sighted players get a course made of lights. Both play the same game by the same rules.</p>
+<p>There is a short course with nine holes and three lanes, and a long course with eighteen holes, wind and a bag of clubs. Up to four people can play at one computer.</p>
+<h2 id="start">Start</h2>
+<p>On Windows, download the installer from the <a href="https://github.com/krperry/led-golf/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it.</p>
+<p>To run from the source code instead, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
+<pre><code>uv run main.py</code></pre>
+<p>It speaks through JAWS, NVDA or another running screen reader, and uses Windows speech if there is none.</p>
+<p>New to the game? Open Practice, then Learn the sounds. <a href="#by-ear">ACCESSIBILITY.md</a> teaches the whole game by ear.</p>
+<h2 id="how-to-play">How to play</h2>
+<ol><li>Listen to the hole. Press H for the whole of it, or B to scan the ground along your aim.</li>
+<li>Aim with Left and Right Arrow. A bell means straight at the cup, or at its lane.</li>
+<li>Hold the Space bar. The power climbs through 20 lights. Let go to swing.</li>
+<li>Do it again from where the ball lies, until it drops into the cup.</li></ol>
+<p>Nothing hurries you before a stroke. In most games one light of the power has a bell in it, and a mark on the screen. That power just reaches the cup, on flat ground and without wind. It does not know about water and sand on the way.</p>
+<h2 id="keys">Keys</h2>
+<table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Left and Right Arrow</th><td>Choose the lane, or turn the aim: 3 degrees at a time, 1 degree on the green</td></tr>
+<tr><th scope="row">Shift with Left or Right Arrow</th><td>Turn the aim 1 degree</td></tr>
+<tr><th scope="row">Up and Down Arrow</th><td>A longer or a shorter club, where you choose the clubs</td></tr>
+<tr><th scope="row">Space bar</th><td>Hold for the power, and let go to swing. After a hole: go on.</td></tr>
+<tr><th scope="row">Escape</th><td>While you hold Space: no swing. Otherwise: stop the game and open the game menu.</td></tr>
+<tr><th scope="row">B</th><td>Scan the ground along your aim: a sound for each light, then the words</td></tr>
+<tr><th scope="row">H</th><td>The hole: par, length, the cup and every trap ahead</td></tr>
+<tr><th scope="row">D</th><td>The cup: bells on its side, then the distance and how many lights reach it</td></tr>
+<tr><th scope="row">L</th><td>Your lie: what the ball lies on</td></tr>
+<tr><th scope="row">C</th><td>Your club, and how far each light goes</td></tr>
+<tr><th scope="row">W</th><td>Wind and slope</td></tr>
+<tr><th scope="row">S</th><td>Score</td></tr>
+<tr><th scope="row">Tab</th><td>The score card</td></tr>
+<tr><th scope="row">G</th><td>Everything</td></tr>
+<tr><th scope="row">Backspace</th><td>The last message again</td></tr>
+<tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr></tbody></table>
+<p>The question keys never change the game and never count as a stroke.</p>
+<h2 id="rules">Rules</h2>
+<ul><li>Each swing is one stroke. A swing that you stop with Escape is none.</li>
+<li>Twice as many lights go twice as far. After it lands, the ball rolls on for about a tenth of the way.</li>
+<li><strong>Water:</strong> one more stroke. You go on at the last dry place under the ball's path, a little back from the edge. Flying over water is fine.</li>
+<li><strong>Out of bounds:</strong> one more stroke. You play again from the same place.</li>
+<li><strong>Rough:</strong> clubs go three quarters as far, and a rolling ball soon stops.</li>
+<li><strong>Sand:</strong> clubs go half as far, but a wedge goes four fifths. A ball that lands in sand stays there.</li>
+<li><strong>The cup:</strong> the ball must reach it, but not too fast. A ball that is too fast runs over the edge and on.</li>
+<li>A hole ends at five strokes over par, even if the ball is not in the cup. The score card marks it. You can choose another limit in a custom round.</li>
+<li>With more than one player, the one farthest from the cup plays next. At the tee, players go in order.</li>
+<li>There is no luck in a stroke. The same aim and power from the same place always do the same. The wind is drawn once for each hole and does not change on it.</li></ul>
+<p>These are simple rules for a small game, not the official rules of golf.</p>
+<h2 id="clubs">Clubs</h2>
+<table><thead><tr><th scope="col">Club</th><th scope="col">Full power</th></tr></thead><tbody><tr><th scope="row">Driver, only from the tee</th><td>240 yards</td></tr>
+<tr><th scope="row">Wood</th><td>200 yards</td></tr>
+<tr><th scope="row">Long iron</th><td>165 yards</td></tr>
+<tr><th scope="row">Mid iron</th><td>125 yards</td></tr>
+<tr><th scope="row">Wedge</th><td>70 yards</td></tr>
+<tr><th scope="row">Putter, on the green and the short grass beside it</th><td>10 to 120 feet</td></tr></tbody></table>
+<p>The putter fits itself to the distance, so a short putt has small steps. On the short course the game takes the shortest club that gets there.</p>
+<h2 id="kinds-of-rounds">Kinds of rounds</h2>
+<ul><li><strong>Nine holes:</strong> the short course, par 36. You aim at one of three lanes. This is a good first game.</li>
+<li><strong>Nine holes, challenge:</strong> more traps, steeper greens, a faster power, a cup that forgives less, and no bell.</li>
+<li><strong>Eighteen holes:</strong> the long course, par 72. The holes bend, the wind blows, and you choose the clubs.</li>
+<li><strong>Daily challenge:</strong> nine holes of the long course, chosen by the date. They are the same for everyone on that day. It needs no network.</li>
+<li><strong>Two players:</strong> the short course, taking turns.</li>
+<li><strong>Custom round:</strong> the course, one to four players, the speed of the power, the bell, clubs, wind, and the limit for a hole. Two players may count holes won in place of strokes.</li>
+<li><strong>Practice:</strong> a guided first hole, swings, aiming, flat putts, sloped putts and trouble. Practice has no score.</li></ul>
+<h2 id="settings">Settings</h2>
+<p>The game remembers your choices and high scores in <code>%APPDATA%\LED Golf</code>.</p>
+<ul><li>Sounds for blind players: on or off. When off, a game has only the arcade sounds and no speech.</li>
+<li>Announcements: full, short or off</li>
+<li>Speakers: stereo or mono. Mono takes the pan away. The notes still tell left from right.</li>
+<li>Sound delay: makes up for headphones that play late. Wireless ones often do. The game then uses the power that you heard when you let go.</li>
+<li>Volumes: a master volume and one for each kind of sound. Each can be turned off.</li>
+<li>Display: brightness, high contrast, full screen. The window can be any size.</li>
+<li>Opening announcement: on, off, or play it now</li>
+<li>Try the sound device again: if it did not open at the start</li>
+<li>Restore the default settings: asks first</li></ul>
+<p>Settings change what you hear and see. They never make the game easier. Your screen reader sets the volume of the speech.</p>
+<h2 id="menus">Menus</h2>
+<p>Use Up and Down Arrow or Tab, then Enter or Right Arrow. Left Arrow or Escape goes back. The mouse also works, but is never needed. Leaving the window stops the game. When you go on, three ticks count you in.</p>
+<h2 id="by-ear">Playing LED Golf by ear</h2>
+<p>You need no sight, no stereo and no fast speech to play. The sounds and the picture show the same game at the same moment. Neither tells more than the other, and playing by ear is not an easier game.</p>
+<h3 id="the-first-ten-minutes">The first ten minutes</h3>
+<ol><li>In the main menu, open Practice, then Learn the sounds. Play the aims, the power and the scan.</li>
+<li>Choose Guided first hole. It tells you what to do before each stroke, and the power climbs slowly.</li>
+<li>Choose Flat putts. Let go on the bell. Then let go one light later, and one earlier.</li>
+<li>Choose Nine holes. Before each stroke press B, and listen for water and sand.</li>
+<li>After each hole, press Tab for the score card.</li></ol>
+<h3 id="low-is-left-high-is-right">Low is left, high is right</h3>
+<p>The aim, the ball and the cup have a note for their side. The middle note is straight at the cup. Lower is left of it and higher is right of it. In stereo you hear it on that side as well.</p>
+<h3 id="a-stroke-step-by-step">A stroke, step by step</h3>
+<ol><li>When it is your turn, you hear the number of the stroke, the distance and the club.</li>
+<li>Press D. The bells tell the side of the cup, and more of them mean that it is nearer. The words tell how many lights reach it.</li>
+<li>Press B. You hear 20 short sounds, one for the landing place of each light. They get higher as they go away from you, and there is a small gap after every fifth.</li>
+<li>If water or sand lies where you want to land, change the aim, or choose more or fewer lights.</li>
+<li>Hold Space and count: every fifth light is stronger. Let go.</li>
+<li>Listen. The strike, the flight with its note, the landing, and the roll. The words come when the ball is still.</li></ol>
+<h3 id="every-sound">Every sound</h3>
+<table><thead><tr><th scope="col">What it is</th><th scope="col">What you hear</th><th scope="col">In mono</th></tr></thead><tbody><tr><th scope="row">The aim</th><td>A note. Straight at the cup it has a bell in it.</td><td>The note tells the side</td></tr>
+<tr><th scope="row">The cup, after D</th><td>One to five bells. More and quicker is nearer.</td><td>The note tells the side</td></tr>
+<tr><th scope="row">A club</th><td>A rattle and a bell, higher for shorter clubs</td><td>The same</td></tr>
+<tr><th scope="row">The power</th><td>Notes that climb. Every fifth is stronger. The one that reaches the cup has a bell in it.</td><td>The same</td></tr>
+<tr><th scope="row">You stop a swing</th><td>A slide down</td><td>The same</td></tr>
+<tr><th scope="row">You cannot go farther</th><td>A low thump</td><td>The same</td></tr>
+<tr><th scope="row">The stroke</th><td>A swish and a crack, or a small tap for the putter</td><td>The same</td></tr>
+<tr><th scope="row">The ball flies</th><td>Quick fluttering notes, airy at the top</td><td>The note tells the side</td></tr>
+<tr><th scope="row">The ball rolls</th><td>Short rumbles with a note</td><td>The note tells the side</td></tr>
+<tr><th scope="row">It lands on the fairway</th><td>A thud</td><td>The same</td></tr>
+<tr><th scope="row">It lands on the green</th><td>A thud with a high bell</td><td>The same</td></tr>
+<tr><th scope="row">It lands in the rough</th><td>A rustle</td><td>The same</td></tr>
+<tr><th scope="row">It lands in sand</th><td>A crunch</td><td>The same</td></tr>
+<tr><th scope="row">It falls into water</th><td>A splash and drops</td><td>The same</td></tr>
+<tr><th scope="row">Out of bounds</th><td>Two low buzzes</td><td>The same</td></tr>
+<tr><th scope="row">It runs over the cup</th><td>Three quick falling clicks</td><td>The same</td></tr>
+<tr><th scope="row">It drops into the cup</th><td>A rattle that settles</td><td>The same</td></tr>
+<tr><th scope="row">Par or better</th><td>Four rising notes</td><td>The same</td></tr>
+<tr><th scope="row">Over par</th><td>Two notes, the second lower</td><td>The same</td></tr>
+<tr><th scope="row">The hole ends at the limit</th><td>Three falling notes</td><td>The same</td></tr></tbody></table>
+<p>In the scan, the fairway is a plain note, the green a bell, rough a hiss, sand a dull crunch, water a quick slide up, and out of bounds a low buzz.</p>
+<h3 id="reading-a-green">Reading a green</h3>
+<p>Press W on a green. "Falls to the right 1" means that the ball bends to the right by about two degrees. Aim almost that much to the left. "Goes uphill 2" means that the putt needs about a fifth more power, and downhill a fifth less. The bell does not count the hill.</p>
+<h3 id="the-long-course-by-ear">The long course by ear</h3>
+<p>Holes bend there, so straight at the cup is not always over grass. H tells where the middle of the fairway is at the distance of your club, in degrees from the cup. It also gives every trap with its distance and its degrees. Turn the aim to those degrees, then press B to check.</p>
+<p>Wind is told from where you stand, such as "10 from the left". W also tells how many yards it moves the ball in every 100. The scan and the bell leave the wind out.</p>
+<h3 id="exercises">Exercises</h3>
+<ol><li><strong>Ten bells.</strong> In Swings, let go on the bell ten times in a row. The game tells you how many lights you were off.</li>
+<li><strong>Count without the bell.</strong> Turn off the bell in a custom round. Ask D for the number of lights, and count by the strong notes.</li>
+<li><strong>Too fast, too slow.</strong> In Flat putts, find out how many lights past the bell still drop in.</li>
+<li><strong>High side.</strong> In Sloped putts, press W, aim to the high side, and listen to the note of the ball as it bends back.</li>
+<li><strong>Out of trouble.</strong> In Trouble, leave the sand with the wedge and fly over the water.</li></ol>
+<h3 id="left-and-right-with-one-ear-or-one-speaker">Left and right with one ear or one speaker</h3>
+<p>Choose mono under Speakers in Settings. In this game there is nothing new to learn: the aim, the cup and the ball already have a note for their side, low for left and high for right. Mono only takes the pan away. There are no ticks to count, which would be too slow for a flying ball.</p>
+<h3 id="speech">Speech</h3>
+<p>The game speaks through JAWS, NVDA or another running screen reader, or else Windows speech. Nothing you must react to is ever told by speech alone. When you ask a question during play, the game's sounds get softer for a moment so you can hear the answer.</p>
+<p>Settings, then Announcements, has three choices:</p>
+<ul><li><strong>Full:</strong> every result.</li>
+<li><strong>Short:</strong> fewer words.</li>
+<li><strong>Off:</strong> only what you must act on.</li></ul>
+<p>Backspace says the last message again.</p>
+<h3 id="if-something-is-wrong">If something is wrong</h3>
+<ul><li><strong>No sounds:</strong> open Settings and choose Try the sound device again. Then look at the master volume.</li>
+<li><strong>No speech:</strong> make sure your screen reader is running, and that Sounds for blind players is on.</li>
+<li><strong>One sound hides another:</strong> turn that kind of sound down under Settings, then Volumes.</li>
+<li><strong>Lost in a game:</strong> press Escape. Everything stops, and stays stopped until you go on.</li></ul>
+<h3 id="what-has-not-been-tested">What has not been tested</h3>
+<p>The automatic tests check that sounds match the game, and that a scripted player can play using only the sounds. When this was written, no blind person had tested version 1.0.0. Nor had it been tried with each screen reader, or by a person judging whether the sounds are pleasant and easy to tell apart. Please report what you find at <a href="https://github.com/krperry/led-golf/issues">the project's issues page</a>.</p>
+</main>
+</body>
+</html>
