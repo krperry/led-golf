@@ -7,8 +7,8 @@ rules.
 
 It has one button. The longer you hold it, the farther the ball goes.
 
-Play starts the original. Everything that is different from it is a choice in
-Options, such as newer kinds of game.
+Play starts the original. To play the newer games, set Game type in the main
+menu to extended.
 
 ## Start
 
@@ -70,9 +70,22 @@ lies, H for the hole, S for the score, and G for everything.
 | F1 | What to do now. Press it again for the full help page. |
 | Escape | Take back a stroke that has only begun, or stop the game and open the game menu |
 
-## Options
+## Choose a game
 
-- **Kind of game:** the original, or one of the newer kinds below
+The main menu has these lines, in this order:
+
+1. **Play** starts the chosen game at once.
+2. **Game type** is original or extended. Original is the game of the
+   handheld. Extended has the newer games.
+3. **Extended game** chooses one of the newer games. This line is there only
+   when Game type is extended.
+4. **Options** has the options of that type.
+5. **High scores**, **Settings** and **Help** come last.
+
+The game remembers what you chose, also the next time you start it.
+
+## Options of the original
+
 - **Speed:** regular, half speed, 50 percent faster or super fast
 - **Golfers:** 1 or 2
 - **Distance by luck, as in 1978:** off or on
@@ -88,10 +101,10 @@ are left.
 [RESEARCH.md](RESEARCH.md) says how the original was studied and what is not
 known.
 
-## How to play the new kinds
+## How to play the extended games
 
-Choose one in Options, under Kind of game. Their practice is there too, under
-Practice for the new kinds of game.
+Set Game type to extended, and choose one under Extended game. Their practice
+is in Options, under Practice.
 
 1. Listen to the hole. Press H for the whole of it, or B to scan the ground
    along your aim.
@@ -105,7 +118,7 @@ a bell in it, and a mark on the screen. That power just reaches the cup, on
 flat ground and without wind. It does not know about water and sand on the
 way.
 
-## Keys of the new kinds
+## Keys of the extended games
 
 | Key | What it does |
 |---|---|
@@ -128,7 +141,7 @@ way.
 
 The question keys never change the game and never count as a stroke.
 
-## Rules of the new kinds
+## Rules of the extended games
 
 - Each swing is one stroke. A swing that you stop with Escape is none.
 - Twice as many lights go twice as far. After it lands, the ball rolls on for
@@ -151,7 +164,7 @@ The question keys never change the game and never count as a stroke.
 
 These are simple rules for a small game, not the official rules of golf.
 
-## Clubs of the new kinds
+## Clubs of the extended games
 
 | Club | Full power |
 |---|---|
@@ -168,7 +181,7 @@ choose every time.
 
 The putter fits itself to the distance, so a short putt has small steps.
 
-## The new kinds of rounds
+## The extended games
 
 - **Nine holes:** the short course, par 36. You aim at one of three lanes.
   This is a good first game.
@@ -255,10 +268,11 @@ line](https://cli.github.com/).
 
 - `classic.py`: the rules of the original, with no sound, picture or keys
 - `handheld.py`: the keys, words and sounds of the original
-- `original.py`: starts the original or a newer kind of game
-- `game.py`: the rules of the new kinds of game
+- `original.py`: starts the original or an extended game
+- `game.py`: the rules of the extended games
 - `courses.py`: every hole, as numbers
 - `engine.py`: the steady clock under the rules
+- `gamemenu.py`: the main menu, with the games and their options
 - `main.py`: this game's keys, words and use of sounds
 - `shell.py`: menus, speech, settings and the window
 - `sounds.py` and `waves.py`: every sound, made from arithmetic

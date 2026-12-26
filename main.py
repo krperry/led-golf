@@ -12,8 +12,10 @@ from courses import (GREEN, LANE, LONG, OUT, RANGE, ROUGH, SAND, SHORT,
 from game import (BREAK, CHARGE, CLUBS, FEET, FLIGHT, HOLE_OVER, LIGHTS, OVER,
                   READY, ROLL, SHOW, Drill, Game, Rules, putt, score_name,
                   to_par)
-from original import (DRILLS, KIND, MORE, ORIGINAL, SPEED_OPTION,
-                      OriginalFirst, lessons, newer, or_original)
+from gamemenu import (DRILLS, EXTENDED, HOW_EXTENDED, ORIGINAL,
+                      THE_ORIGINAL, choices)
+from original import (SPEED_OPTION, OriginalFirst, lessons, newer,
+                      or_original)
 from picture import Links
 from shell import LEARN, ON_OFF, QUIZ, VOLUMES, Shell, plural
 
@@ -111,7 +113,7 @@ def daily_course(day):
 
 class App(OriginalFirst, Shell):
     NAME = "LED Golf"
-    VERSION = "1.1.0"                    # keep the same as pyproject.toml
+    VERSION = "1.2.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "aim": "Aim and power volume", "ball": "Ball volume",
         "ground": "Ground volume", "arcade": "Score volume"}
@@ -119,16 +121,18 @@ class App(OriginalFirst, Shell):
     VOLUME_LINES = ("Aim and power volume", "Ball volume", "Ground volume",
                     "Score volume")
     HANDHELD = handheld.Handheld
-    KINDS = {ORIGINAL: "",
-             "new, nine holes": "Nine holes",
-             "new, nine holes, challenge": "Nine holes, challenge",
-             "new, eighteen holes": "Eighteen holes",
-             "new, daily challenge": "Daily challenge",
-             "new, two players": "Two players",
-             "new, custom": "Start the custom round"}
+    GAMES = {
+        ORIGINAL: (THE_ORIGINAL,),
+        EXTENDED: ("Nine holes", "Nine holes, challenge", "Eighteen holes",
+                   "Daily challenge", "Two players", "Custom round")}
+    GAME_OPTIONS = {
+        ORIGINAL: [*SPEED_OPTION, *handheld.OPTIONS],
+        EXTENDED: ["Course", "Players", "Power climbs",
+                   "Bell at the cup's power", "Choose clubs", "Wind",
+                   "A hole ends at", "Two players count", DRILLS]}
     AGAIN = ("Start this round again",)
     OPTIONS = {
-        KIND: (tuple(KINDS), ORIGINAL), **SPEED_OPTION,
+        **choices(GAMES), **SPEED_OPTION,
         **handheld.OPTIONS,
         "Course": (("nine holes", "nine holes, challenge",
                     "eighteen holes"), "nine holes"),
@@ -146,22 +150,17 @@ class App(OriginalFirst, Shell):
         "Ground volume": (VOLUMES, "80"),
         "Score volume": (VOLUMES, "80")}
     PAGES = {
-        "Main menu": ["Play", "Options", "High scores", "Settings", "Help"],
-        "Options": [KIND, *SPEED_OPTION, *handheld.OPTIONS, MORE, DRILLS],
-        MORE: [
-            "Course", "Players", "Power climbs", "Bell at the cup's power",
-            "Choose clubs", "Wind", "A hole ends at", "Two players count"],
         DRILLS: [
             "Guided first hole", "Swings", "Aiming", "Flat putts",
             "Sloped putts", "Trouble", "Practice guide"],
         "Settings": ["Sound delay"],
         "Help": [
-            LEARN, QUIZ, "How to play", "How to play the new kinds",
+            LEARN, QUIZ, "How to play", HOW_EXTENDED,
             "Full help page", "About"],
         "Game menu": ["Go on with the game", "Start this round again",
                       "Settings", "Help", "Leave the game"]}
     TEXTS = {
-        "How to play": handheld.HELP, "How to play the new kinds": HELP,
+        "How to play": handheld.HELP, HOW_EXTENDED: HELP,
         "Practice guide": GUIDE,
         "About": [f"{NAME}, version {VERSION}. It plays like the LED golf "
                   "game by Bandai, which Tandy sold as Championship "
@@ -207,7 +206,7 @@ class App(OriginalFirst, Shell):
                 seed=today.toordinal()),
             "Two players": lambda: self.start(Rules(players=2),
                                               "Two players. "),
-            "Start the custom round": lambda: self.start(Rules(
+            "Custom round": lambda: self.start(Rules(
                 {"nine holes": SHORT, "nine holes, challenge": SHORT_HARD,
                  "eighteen holes": LONG}[c["Course"]], int(c["Players"]),
                 c["Power climbs"], c["Bell at the cup's power"] == "on",

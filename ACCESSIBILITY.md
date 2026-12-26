@@ -17,14 +17,14 @@ other, and playing by ear is not an easier game.
    Let go on it.
 6. Don't let go on a splash, a hiss or a buzz.
 
-F1 tells you what to do at any time. The rest of this page is about the new
-kinds of game. Their practice is in Options, under Practice for the new kinds
-of game.
+F1 tells you what to do at any time. The rest of this page is about the
+extended games. Their practice is in Options, under Practice, when Game type
+is extended.
 
-## The first ten minutes with the new kinds
+## The first ten minutes with the extended games
 
-1. In Options, choose a new kind of game. In Help, open Learn the sounds. Play
-   the aims, the power and the scan.
+1. In the main menu, set Game type to extended. In Help, open Learn the
+   sounds. Play the aims, the power and the scan.
 2. Choose Guided first hole. It tells you what to do before each stroke, and
    the power climbs slowly.
 3. Choose Flat putts. Let go on the bell. Then let go one light later, and one

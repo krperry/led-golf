@@ -3,6 +3,13 @@
 The version is in `main.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.2.0, 25 December 2026
+
+- The main menu now has Game type, which is original or extended. Play
+  starts the original, or the extended game that is chosen in the line after
+  Game type. Options has only the options of that type.
+- The newer kinds of game are now called the extended games.
+
 ## 1.1.0, 25 December 2026
 
 - The game now plays like Bandai's golf handheld, which Tandy sold as

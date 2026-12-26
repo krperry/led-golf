@@ -38,8 +38,8 @@ HELP = [
     "To ask: D for the way to the cup, B for what lies ahead, L for where "
     "the ball lies, H for the hole, S for the score, and G for everything.",
     "Options changes the speed, and adds a second golfer. The first version "
-    "of 1978 chose the distance by luck, and you can turn that on too. Kind "
-    f"of game has the newer courses. {INDICATORS}, in Settings, turns the "
+    "of 1978 chose the distance by luck, and you can turn that on too. Game "
+    f"type has the newer courses. {INDICATORS}, in Settings, turns the "
     "added sounds and speech off.",
 ]
 

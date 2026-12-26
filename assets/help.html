@@ -24,12 +24,13 @@ li { margin: .4rem 0; }
 <ul>
 <li><a href="#start">Start</a></li>
 <li><a href="#how-to-play">How to play</a></li>
-<li><a href="#options">Options</a></li>
-<li><a href="#how-to-play-the-new-kinds">How to play the new kinds</a></li>
-<li><a href="#keys-of-the-new-kinds">Keys of the new kinds</a></li>
-<li><a href="#rules-of-the-new-kinds">Rules of the new kinds</a></li>
-<li><a href="#clubs-of-the-new-kinds">Clubs of the new kinds</a></li>
-<li><a href="#the-new-kinds-of-rounds">The new kinds of rounds</a></li>
+<li><a href="#choose-a-game">Choose a game</a></li>
+<li><a href="#options-of-the-original">Options of the original</a></li>
+<li><a href="#how-to-play-the-extended-games">How to play the extended games</a></li>
+<li><a href="#keys-of-the-extended-games">Keys of the extended games</a></li>
+<li><a href="#rules-of-the-extended-games">Rules of the extended games</a></li>
+<li><a href="#clubs-of-the-extended-games">Clubs of the extended games</a></li>
+<li><a href="#the-extended-games">The extended games</a></li>
 <li><a href="#settings">Settings</a></li>
 <li><a href="#menus">Menus</a></li>
 <li><a href="#by-ear">Playing LED Golf by ear</a></li>
@@ -37,7 +38,7 @@ li { margin: .4rem 0; }
 </nav>
 <p>Bandai's golf handheld, which Tandy sold as Championship Electronic Golf, made again for blind and sighted players. You can play it entirely by ear. Sighted players get a course made of lights. Both play the same game by the same rules.</p>
 <p>It has one button. The longer you hold it, the farther the ball goes.</p>
-<p>Play starts the original. Everything that is different from it is a choice in Options, such as newer kinds of game.</p>
+<p>Play starts the original. To play the newer games, set Game type in the main menu to extended.</p>
 <h2 id="start">Start</h2>
 <p>On Windows, download the installer from the <a href="https://github.com/krperry/led-golf/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it.</p>
 <p>To run from the source code instead, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
@@ -62,23 +63,30 @@ li { margin: .4rem 0; }
 <tr><th scope="row">Backspace</th><td>The last message again</td></tr>
 <tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr>
 <tr><th scope="row">Escape</th><td>Take back a stroke that has only begun, or stop the game and open the game menu</td></tr></tbody></table>
-<h2 id="options">Options</h2>
-<ul><li><strong>Kind of game:</strong> the original, or one of the newer kinds below</li>
-<li><strong>Speed:</strong> regular, half speed, 50 percent faster or super fast</li>
+<h2 id="choose-a-game">Choose a game</h2>
+<p>The main menu has these lines, in this order:</p>
+<ol><li><strong>Play</strong> starts the chosen game at once.</li>
+<li><strong>Game type</strong> is original or extended. Original is the game of the handheld. Extended has the newer games.</li>
+<li><strong>Extended game</strong> chooses one of the newer games. This line is there only when Game type is extended.</li>
+<li><strong>Options</strong> has the options of that type.</li>
+<li><strong>High scores</strong>, <strong>Settings</strong> and <strong>Help</strong> come last.</li></ol>
+<p>The game remembers what you chose, also the next time you start it.</p>
+<h2 id="options-of-the-original">Options of the original</h2>
+<ul><li><strong>Speed:</strong> regular, half speed, 50 percent faster or super fast</li>
 <li><strong>Golfers:</strong> 1 or 2</li>
 <li><strong>Distance by luck, as in 1978:</strong> off or on</li>
 <li><strong>Ticks tell where the ball would stop:</strong> on or off</li></ul>
 <p>Only games with the original's own choices, which are named first, count for its high scores.</p>
 <p>The sounds and speech for blind players are on at first. Turn them off in Settings, under Sounds for blind players, and only the sounds of the handheld are left.</p>
 <p>RESEARCH.md says how the original was studied and what is not known.</p>
-<h2 id="how-to-play-the-new-kinds">How to play the new kinds</h2>
-<p>Choose one in Options, under Kind of game. Their practice is there too, under Practice for the new kinds of game.</p>
+<h2 id="how-to-play-the-extended-games">How to play the extended games</h2>
+<p>Set Game type to extended, and choose one under Extended game. Their practice is in Options, under Practice.</p>
 <ol><li>Listen to the hole. Press H for the whole of it, or B to scan the ground along your aim.</li>
 <li>Aim with Left and Right Arrow. A bell means straight at the cup, or at its lane.</li>
 <li>Hold the Space bar. The power climbs through 20 lights. Let go to swing.</li>
 <li>Do it again from where the ball lies, until it drops into the cup.</li></ol>
 <p>Nothing hurries you before a stroke. In most games one light of the power has a bell in it, and a mark on the screen. That power just reaches the cup, on flat ground and without wind. It does not know about water and sand on the way.</p>
-<h2 id="keys-of-the-new-kinds">Keys of the new kinds</h2>
+<h2 id="keys-of-the-extended-games">Keys of the extended games</h2>
 <table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Left and Right Arrow</th><td>Choose the lane, or turn the aim: 3 degrees at a time, 1 degree on the green</td></tr>
 <tr><th scope="row">Shift with Left or Right Arrow</th><td>Turn the aim 1 degree</td></tr>
 <tr><th scope="row">Up and Down Arrow</th><td>A longer or a shorter club, with its name and how far it goes</td></tr>
@@ -96,7 +104,7 @@ li { margin: .4rem 0; }
 <tr><th scope="row">Backspace</th><td>The last message again</td></tr>
 <tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr></tbody></table>
 <p>The question keys never change the game and never count as a stroke.</p>
-<h2 id="rules-of-the-new-kinds">Rules of the new kinds</h2>
+<h2 id="rules-of-the-extended-games">Rules of the extended games</h2>
 <ul><li>Each swing is one stroke. A swing that you stop with Escape is none.</li>
 <li>Twice as many lights go twice as far. After it lands, the ball rolls on for about a tenth of the way.</li>
 <li><strong>Water:</strong> one more stroke. You go on at the last dry place under the ball's path, a little back from the edge. Flying over water is fine.</li>
@@ -108,7 +116,7 @@ li { margin: .4rem 0; }
 <li>With more than one player, the one farthest from the cup plays next. At the tee, players go in order.</li>
 <li>There is no luck in a stroke. The same aim and power from the same place always do the same. The wind is drawn once for each hole and does not change on it.</li></ul>
 <p>These are simple rules for a small game, not the official rules of golf.</p>
-<h2 id="clubs-of-the-new-kinds">Clubs of the new kinds</h2>
+<h2 id="clubs-of-the-extended-games">Clubs of the extended games</h2>
 <table><thead><tr><th scope="col">Club</th><th scope="col">Full power</th></tr></thead><tbody><tr><th scope="row">Driver, only from the tee</th><td>240 yards</td></tr>
 <tr><th scope="row">Wood</th><td>200 yards</td></tr>
 <tr><th scope="row">Long iron</th><td>165 yards</td></tr>
@@ -117,7 +125,7 @@ li { margin: .4rem 0; }
 <tr><th scope="row">Putter, on the green and the short grass beside it</th><td>10 to 120 feet</td></tr></tbody></table>
 <p>Before each stroke the game hands you the shortest club that gets there. Up and Down Arrow choose another one. In a custom round you can let the game choose every time.</p>
 <p>The putter fits itself to the distance, so a short putt has small steps.</p>
-<h2 id="the-new-kinds-of-rounds">The new kinds of rounds</h2>
+<h2 id="the-extended-games">The extended games</h2>
 <ul><li><strong>Nine holes:</strong> the short course, par 36. You aim at one of three lanes. This is a good first game.</li>
 <li><strong>Nine holes, challenge:</strong> more traps, steeper greens, a faster power, a cup that forgives less, and no bell.</li>
 <li><strong>Eighteen holes:</strong> the long course, par 72. The holes bend and the wind blows.</li>
@@ -148,9 +156,9 @@ li { margin: .4rem 0; }
 <li>Hold it again, and let go on the eleventh tick. After that the power starts again at 1, with a lower tick.</li>
 <li>Now a tick that rings is on the green, and the high double bell is the cup. Let go on it.</li>
 <li>Don't let go on a splash, a hiss or a buzz.</li></ol>
-<p>F1 tells you what to do at any time. The rest of this page is about the new kinds of game. Their practice is in Options, under Practice for the new kinds of game.</p>
-<h3 id="the-first-ten-minutes-with-the-new-kinds">The first ten minutes with the new kinds</h3>
-<ol><li>In Options, choose a new kind of game. In Help, open Learn the sounds. Play the aims, the power and the scan.</li>
+<p>F1 tells you what to do at any time. The rest of this page is about the extended games. Their practice is in Options, under Practice, when Game type is extended.</p>
+<h3 id="the-first-ten-minutes-with-the-extended-games">The first ten minutes with the extended games</h3>
+<ol><li>In the main menu, set Game type to extended. In Help, open Learn the sounds. Play the aims, the power and the scan.</li>
 <li>Choose Guided first hole. It tells you what to do before each stroke, and the power climbs slowly.</li>
 <li>Choose Flat putts. Let go on the bell. Then let go one light later, and one earlier.</li>
 <li>Choose Nine holes. Before each stroke press B, and listen for water and sand.</li>

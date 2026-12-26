@@ -7,13 +7,14 @@ everything else.
 |---|---|---|
 | `engine.py` | equal steps of time, and the list of events | nothing else |
 | `classic.py` | rules of the original | `engine.py` |
-| `original.py` | starts the original or a newer kind, and what all originals share | `shell.py` |
+| `original.py` | starts the original or an extended game, and what all originals share | `shell.py` |
 | `handheld.py` | keys, words and sounds of the original | `classic.py`, `original.py` |
-| `game.py` | rules of the new kinds of game | `engine.py` |
+| `game.py` | rules of the extended games | `engine.py` |
 | `waves.py` | tools for making sounds | nothing else |
 | `sounds.py` | this game's sounds | `waves.py` |
 | `panel.py` | lights, digits, menus and captions | nothing else |
 | `picture.py` | the pictures of all kinds | `classic.py`, `game.py`, `panel.py` |
+| `gamemenu.py` | the main menu: games and options by type | nothing else |
 | `shell.py` | menus, speech, settings, sound channels, main loop | `sounds.py`, `panel.py` |
 | `main.py` | this game's keys, words, menus and use of sounds | all of them |
 
@@ -21,17 +22,18 @@ everything else.
 small fixes, in LED Basketball, LED Sub Chase, LED Tank Battle, LED Bowling,
 LED Auto Race and LED Golf. Each game has its own copy, so each stands alone.
 
-## The original and the new kinds
+## The original and the extended games
 
-Play starts the kind of game chosen in Options, which is the original at
-first. While that is played, `App.original` is a `Handheld`. Methods of `App`
+Play starts the game chosen in the main menu, which is the original at first.
+`gamemenu.py` makes that menu, and it is the same in all games that have it.
+While the original is played, `App.original` is a `Handheld`. Methods of `App`
 marked `or_original` pass their work to it. Menus, settings, speech and sound
 are shared. `original.py` is the same in all games that have it.
 
 The channels in `App.ALWAYS` are the sounds of the handheld. They play even
 when the sounds for blind players are off.
 
-The rest of this page is about the new kinds.
+The rest of this page is about the extended games.
 
 ## The game's state
 

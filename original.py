@@ -1,20 +1,19 @@
 """Ties the original handheld game to the app. See classic.py, handheld.py.
 
-Play starts the kind of game chosen in Options, and that is the original
-until the player picks another. While it is played, App.original is a
-Handheld, and the methods of App marked or_original leave their work to it.
+Play starts the game chosen in the main menu, and that is the original until
+the player picks another. While it is played, App.original is a Handheld, and
+the methods of App marked or_original leave their work to it.
 """
 import functools
 
 import pygame
 
 import shell
+from gamemenu import ORIGINAL, GameMenu
 
-KIND, ORIGINAL, SPEED = "Kind of game", "the original", "Speed"
+SPEED = "Speed"
 SPEEDS = {"half speed": 0.5, "regular": 1.0, "50 percent faster": 1.5,
           "super fast": 2.0}
-MORE = "Options of the new kinds of game"
-DRILLS = "Practice for the new kinds of game"
 SPEED_OPTION = {SPEED: (tuple(SPEEDS), "regular")}
 READY, OVER = "ready", "over"            # every original has these states
 
@@ -30,7 +29,7 @@ def or_original(method):
 
 
 def newer(method):
-    """This starts a newer kind of game."""
+    """This starts an extended game."""
     @functools.wraps(method)
     def run(self, *details, **more):
         self.original, self.HINT = None, type(self).HINT
@@ -39,34 +38,27 @@ def newer(method):
 
 
 def lessons(method):
-    """The sounds to learn are those of the chosen kind of game."""
+    """The sounds to learn are those of the chosen type of game."""
     @functools.wraps(method)
     def run(self):
-        if self.chosen[KIND] == ORIGINAL:
+        if self.game_type == ORIGINAL:
             return self.HANDHELD.learn_items()
         return method(self)
     return run
 
 
-class OriginalFirst:
+class OriginalFirst(GameMenu):
     """Goes before Shell in the app's list of parents."""
     HANDHELD: type                       # this game's Handheld
-    KINDS: dict[str, str]                # a kind of game: its action
     AGAIN: tuple[str, ...]               # lines that start the game again
     original = None
 
     def actions(self):
-        found = {**self.newer_actions(), "Play": self.play_chosen}
+        found = {**self.newer_actions(), "Play": self.play_chosen,
+                 **dict.fromkeys(self.GAMES[ORIGINAL], self.start_original)}
         if self.original:
             found.update(dict.fromkeys(self.AGAIN, self.start_original))
         return found
-
-    def play_chosen(self):
-        kind = self.chosen[KIND]
-        if kind == ORIGINAL:
-            self.start_original()
-        else:
-            self.newer_actions()[self.KINDS[kind]]()
 
     def start_original(self, seed=None):
         self.original = self.HANDHELD(self, self.rng.randrange(10 ** 9)

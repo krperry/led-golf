@@ -103,7 +103,7 @@ def test_aims_are_heard_and_said(app):
 
 def test_clubs_are_chosen_and_said_in_every_round(app):
     for name in ("Nine holes", "Nine holes, challenge", "Eighteen holes",
-                 "Daily challenge", "Two players", "Start the custom round",
+                 "Daily challenge", "Two players", "Custom round",
                  "Guided first hole", "Swings"):
         app.actions()[name]()
         clubs = app.game.clubs()
@@ -417,25 +417,25 @@ def test_the_daily_challenge_is_the_same_all_day():
     assert other.holes != one.holes
 
 
+ALL_GAMES = [*(name for names in main.App.GAMES.values()
+               for name in names), *main.App.PAGES[main.DRILLS]]
+
+
 def test_every_kind_of_round_starts_and_draws(app):
-    kinds = [*main.App.KINDS, *main.App.PAGES.get(main.DRILLS, [])]
-    for kind in kinds:
-        for line in ("Play" if kind in main.App.KINDS else kind,):
-            app.chosen[main.KIND] = (kind if line == "Play" else
-                                     main.ORIGINAL)
-            if line in app.actions():
-                app.leave_game()
-                app.actions()[line]()
-                assert app.page == "game", line
-                app.draw()
-                app.key(pygame.K_SPACE)
-                run_for(app, 0.8)
-                app.draw()
-                app.key_up(pygame.K_SPACE)
-                run_for(app, 0.6)
-                app.draw()
-                end_stroke(app)
-                app.draw()
+    for line in ALL_GAMES:
+        if line in app.actions():
+            app.leave_game()
+            app.actions()[line]()
+            assert app.page == "game", line
+            app.draw()
+            app.key(pygame.K_SPACE)
+            run_for(app, 0.8)
+            app.draw()
+            app.key_up(pygame.K_SPACE)
+            run_for(app, 0.6)
+            app.draw()
+            end_stroke(app)
+            app.draw()
 
 
 def test_every_practice_stroke_can_be_drawn_and_told(app):
@@ -456,5 +456,5 @@ def test_custom_rules_come_from_the_options(app):
     app.chosen.update({"Course": "eighteen holes", "Players": "2",
                        "Wind": "on", "Two players count": "holes won",
                        "A hole ends at": "3 over par"})
-    app.actions()["Start the custom round"]()
+    app.actions()["Custom round"]()
     assert app.game.rules == Rules(LONG, 2, wind=True, limit=3, match=True)
