@@ -4,10 +4,27 @@ You need no sight, no stereo and no fast speech to play. The sounds and the
 picture show the same game at the same moment. Neither tells more than the
 other, and playing by ear is not an easier game.
 
-## The first ten minutes
+## The original game by ear
 
-1. In the main menu, open Practice, then Learn the sounds. Play the aims, the
-   power and the scan.
+1. In Help, open Learn the sounds. Play the ticks of the power.
+2. Choose Play. Press B. You hear what lies ahead, and how many lights away it
+   is.
+3. Hold the Space bar and listen to the ticks. Press Escape to let go without
+   a stroke.
+4. Hold it again, and let go on the eleventh tick. After that the power starts
+   again at 1, with a lower tick.
+5. Now a tick that rings is on the green, and the high double bell is the cup.
+   Let go on it.
+6. Don't let go on a splash, a hiss or a buzz.
+
+F1 tells you what to do at any time. The rest of this page is about the new
+kinds of game. Their practice is in Options, under Practice for the new kinds
+of game.
+
+## The first ten minutes with the new kinds
+
+1. In Options, choose a new kind of game. In Help, open Learn the sounds. Play
+   the aims, the power and the scan.
 2. Choose Guided first hole. It tells you what to do before each stroke, and
    the power climbs slowly.
 3. Choose Flat putts. Let go on the bell. Then let go one light later, and one
@@ -133,7 +150,7 @@ Backspace says the last message again.
 
 The automatic tests check that sounds match the game, and that a scripted
 player can play using only the sounds. When this was written, no blind person
-had tested version 1.0.0. Nor had it been tried with each screen reader, or by
+had tested version 1.1.0. Nor had it been tried with each screen reader, or by
 a person judging whether the sounds are pleasant and easy to tell apart.
 Please report what you find at [the project's issues
 page](https://github.com/krperry/led-golf/issues).

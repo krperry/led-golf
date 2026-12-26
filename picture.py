@@ -3,6 +3,7 @@ import math
 
 import pygame
 
+import classic
 from courses import FAIRWAY, GREEN, OUT, SAND, TEE, WATER
 from game import (CHARGE, FLIGHT, LIGHTS, READY, ROLL, Game)
 from panel import BLACK, RED, WHITE, YELLOW, Panel
@@ -208,6 +209,44 @@ class Links(Panel):
             (tip[0] + dx * 12, tip[1] + dy * 12),
             (tip[0] - dy * 11, tip[1] + dx * 11),
             (tip[0] + dy * 11, tip[1] - dx * 11)))
+
+    # ---- the original game -----------------------------------------------
+    def original(self, surface, game) -> None:
+        """The winding course with its 21 lights, and two digits."""
+        spots = ((760, 655), (760, 595), (760, 535), (752, 475), (768, 415),
+                 (820, 355), (806, 300), (764, 262), (706, 290), (656, 330),
+                 (596, 376), (530, 356), (474, 330), (428, 314), (380, 290),
+                 (400, 232), (452, 214), (520, 200), (588, 184), (656, 168),
+                 (724, 152))
+        looks = {classic.OUT: ("open diamond", RED),
+                 classic.WATER: ("square", (90, 200, 255)),
+                 classic.SAND: ("ring", YELLOW), classic.CUP: ("ring", WHITE)}
+        self.window(surface, (600, 24), "", game.digits, 26)
+        color = WHITE if self.contrast else (60, 130, 70)
+        pygame.draw.lines(surface, color, False, spots[:17], 3)
+        pygame.draw.lines(surface, WHITE if self.contrast else
+                          (120, 230, 120), False, spots[16:], 7)
+        for spot, kind in zip(spots, classic.TRACK):
+            if kind in looks:
+                shape, shade = looks[kind]
+                self.light(surface, spot, shape, shade, 17)
+            else:
+                self.light(surface, spot, "off")
+        for text, spot in (
+                ("TEE", (700, 655)), ("TEE, PAR 3", (870, 245)),
+                ("OUT OF BOUNDS", (930, 355)), ("WATER", (620, 416)),
+                ("SAND", (340, 226)), ("GREEN", (560, 150)),
+                ("CUP", (775, 150))):
+            self.text(surface, text, spot, 18)
+        self.light(surface, spots[game.place], "dot", RED, 15)
+        self.text(surface, f"HOLE {game.hole + 1}", (180, 420), 24)
+        self.text(surface, f"PAR {game.par}", (180, 460), 24)
+        for player in range(game.rules.players):
+            self.text(surface, f"PLAYER {player + 1}: {game.total(player)}",
+                      (180, 520 + 40 * player), 22)
+        self.bar(surface, (1050, 170, 50, 460),
+                 game.power if game.state == classic.POWER else 0,
+                 classic.MOST, (), "POWER")
 
 
 def draw_icon(big: pygame.Surface) -> None:

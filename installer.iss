@@ -1,6 +1,6 @@
 ; Inno Setup script. Run build.ps1, which compiles the game first.
 #ifndef AppVersion
-  #define AppVersion "1.0.1"
+  #define AppVersion "1.1.0"
 #endif
 
 [Setup]

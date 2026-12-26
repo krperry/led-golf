@@ -193,6 +193,49 @@ def over() -> np.ndarray:
                 pulse(784, 0.6, 0.5, 0.3, 0.1))
 
 
+# ---- the original game ---------------------------------------------------
+def power_tick(place: str, fifth: bool, first: bool) -> np.ndarray:
+    """One more light of power, and what the ball would stop on."""
+    base = pulse(330 if first else 440, 0.05, 0.5 if fifth else 0.25,
+                 0.5 if fifth else 0.25)
+    if place == "water":
+        return mix(base, slide(900, 1500, 0.08, 0.5))
+    if place == "sand":
+        return mix(base, noise(0.09, 0.5, 0.005, 2))
+    if place == "out of bounds":
+        return mix(base, pulse(110, 0.12, 0.6, 0.5))
+    if place == "green":
+        return mix(base, bell(1320, 0.1, 0.6))
+    if place == "cup":
+        return join(bell(2093, 0.05, 0.9), bell(2637, 0.1, 0.9))
+    return base
+
+
+def over_ground(place: str) -> np.ndarray:
+    """The ball moves over one light."""
+    return bell(2093, 0.12, 0.7) if place == "cup" else ground(place, 0.0)
+
+
+def in_trouble(place: str) -> np.ndarray:
+    return {"water": splash, "sand": crunch}.get(place, gone)()
+
+
+# These sound like the handheld. All were measured in a video.
+def swing_beep() -> np.ndarray:
+    return mix(pulse(2121, 0.36, 0.25, 0.5), pulse(4242, 0.36, 0.2, 0.5))
+
+
+def step_beep() -> np.ndarray:
+    turn = [pulse(note, 0.011, 0.35, 0.5) for note in (3692, 2217)]
+    return join(*(turn * 8))
+
+
+def cup_tune() -> np.ndarray:
+    """2.3 seconds of two high notes in turn."""
+    turn = [pulse(note, 0.08, 0.35, 0.5) for note in (3423, 4177)]
+    return join(*(turn * 14))
+
+
 # ---- the opening announcement --------------------------------------------
 def birds(seconds: float) -> np.ndarray:
     """A quiet morning on the course."""

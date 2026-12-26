@@ -1,12 +1,16 @@
 # Research
 
-LED Golf is a new design. This says what was read about the handhelds that
-inspired it, and what is different on purpose.
+The game that Play starts is Bandai's golf handheld, which Tandy sold as
+Championship Electronic Golf. This says what is known about it, how it was
+found, and what is a guess.
 
 ## Sources
 
-Read on 24 December 2026:
+Read on 24 and 25 December 2026:
 
+- **Video:** [YouTube,
+  q9yU3_AyYpM](https://www.youtube.com/watch?v=q9yU3_AyYpM), two whole holes
+  on Tandy's version, used for the course, the speeds and the sounds
 - [Mini-Arcade on Championship
   Golf](https://www.miniarcade.com/bandai/ledgolf.php)
 - [Handheld Empire on Tandy's Championship Electronic
@@ -14,15 +18,7 @@ Read on 24 December 2026:
 - [Classic Game World Museum on the early Golfcompe, in
   Japanese](https://classicgameworldmuseum.com/kobetsu/%E3%82%B4%E3%83%AB%E3%83%95%E3%82%B3%E3%83%B3%E3%83%9A%EF%BC%88%E5%88%9D%E6%9C%9F%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3%EF%BC%89/)
 
-Not available to the program that did the research, so nothing here relies on
-them:
-
-- [MobyGames on Electronic Championship
-  Golf](https://www.mobygames.com/game/183449/electronic-championship-golf/)
-- Handheld Empire's page on Mego's Pulsonic Golf
-- The museum's page on the later Golfcompe
-
-## What the sources say
+## The versions
 
 - Bandai sold Golfcompe in Japan. The museum gives 25 July 1978 for the early
   version and May 1979 for a new one.
@@ -36,14 +32,43 @@ them:
   player, with one 9-volt battery.
 
 These are different versions, and what is true of one may not be true of
-another. No source gives the layout of the lights, the tables of distances or
-the timing of the sounds.
+another. The course here is that of the version in the video.
 
-## Different on purpose
+## How it plays
 
-A short course with nine holes and par 36, and holding a button for power, are
-ideas that these games had too. Everything else is an original choice for this
-game:
+| Fact | Finding | Source |
+|---|---|---|
+| Lights | one line of 21: a tee, 4 of fairway, out of bounds, fairway, a second tee, fairway, water, fairway, sand, fairway, 3 of green, and the cup | video |
+| Display | the strokes; at the tee, while you hold the button, the hole and its par | video |
+| Button | hold it longer for a longer stroke | Mini-Arcade |
+| Longest stroke in the video | 11 lights | video |
+| The ball | a light in 0.36 s, and in 0.61 s on the green | video |
+| Too far | the ball comes back from the cup | video |
+| Holes | nine, with a par of 36 | the museum, for the early version |
+| Stroke | about 4242 and 2121 Hz for 0.36 s | video |
+| Step of the ball | about 3692 and 2217 Hz for 0.18 s | video |
+| In the cup | about 3423 and 4177 Hz in turns for 2.3 s | video |
+
+## Guesses
+
+- How the power grows. Here it is one light more every 0.2 seconds, and after
+  11 it starts again. This fits the two strokes in the video where the button
+  can be seen: 2.3 seconds gave one light, and 0.4 seconds gave two. It may
+  also have been luck, as in the version of 1978. That is an option here.
+- What water, sand and out of bounds cost. No ball lands there in the video.
+  Here water and out of bounds cost a stroke, and sand halves the next one.
+- The par of each hole, and that holes of par 3 start at the second tee
+- No manual was found. If you have one, please tell us.
+
+## Not in the original
+
+- Other speeds, and ticks that tell where the ball would stop
+- The sounds that tell a blind player what the lights show, and all speech.
+  One setting turns them off.
+
+## The new kinds of game
+
+They are not from any handheld. These are their own ideas:
 
 - Every hole, trap and green
 - Strokes without luck
@@ -62,5 +87,5 @@ game:
   Football, by the same author, under the MIT License.
 - **Icon:** drawn by `picture.py`.
 
-No program, manual, picture or sound of an old handheld was copied or run for
-this game.
+No program, picture or recording of the handheld is in this game. Its sounds
+are made again from arithmetic. The video was only used to measure.

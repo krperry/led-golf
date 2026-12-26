@@ -1,32 +1,32 @@
-# LED Golf 1.0: hear the fairway
+# LED Golf 1.1: the LED handheld, by ear
 
-LED Golf is a new game in the style of the little LED handhelds of the late
-1970s. It is a free Windows game.
+Remember the little golf game by Bandai, sold by Tandy as Championship
+Electronic Golf? You can now play it by ear. LED Golf is a free Windows game.
 
-Press a key to scan the ground in front of you. Grass, sand and water each
-have their own sound, one for each step of power. Then hold the Space bar, let
-the power climb, and let go. You hear the club, the flight, the landing and
-the roll, and if all goes well the rattle of the cup.
+It has a single button. Hold it, and each tick is one more light. You hear
+when the ball would land in the water, in the sand, on the green or in the
+cup. Then let go.
 
-You can play all of it by ear, in stereo or with one ear, and nobody hurries
-you. JAWS, NVDA and other screen readers speak the distances, the lie, the
-score and the menus.
+The rules come from a video of a working game. RESEARCH says what is known and
+what is a guess.
 
 It has:
 
-- A short course with nine holes, and a long one with eighteen
-- Wind, sloping greens, six clubs, water, sand and rough
-- A daily challenge that is the same for everyone
-- Rounds for one to four players at one computer
-- A guided first hole, practice, lessons for every sound, and a quiz
+- The course of the original with its 21 lights, and nine holes
+- One or two golfers
+- Distance by luck, as in the first version, as a choice
+- Newer courses as a choice, with clubs, wind and slopes
+- Speech through JAWS, NVDA and other screen readers
+- One setting that turns the added sounds and speech off
+- A picture made of lights for sighted players
 
-It is written in Python and is open source under the MIT License. This is the
-first version. It has been tested by programs, but not yet by blind players,
-so your reports are very welcome.
+It is written in Python and is open source under the MIT License. It has been
+tested by programs, but not yet by blind players, so your reports are very
+welcome.
 
 Get the installer from the [latest
 release](https://github.com/krperry/led-golf/releases/latest). Read the
 instructions and report problems at
 [github.com/krperry/led-golf](https://github.com/krperry/led-golf).
 
-This is a new game and is not connected with Mattel or any other maker.
+This is a fan-made game and is not connected with Bandai or Tandy.

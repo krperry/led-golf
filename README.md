@@ -1,13 +1,14 @@
 # LED Golf
 
-Golf in the style of the LED handhelds of the late 1970s. Choose your aim,
-hold one key for the power, let go, and hear the ball fly, land and roll
-toward the cup. You can play it entirely by ear. Sighted players get a course
-made of lights. Both play the same game by the same rules.
+Bandai's golf handheld, which Tandy sold as Championship Electronic Golf, made
+again for blind and sighted players. You can play it entirely by ear. Sighted
+players get a course made of lights. Both play the same game by the same
+rules.
 
-There is a short course with nine holes and three lanes, and a long course
-with eighteen holes, wind and a bag of clubs. Up to four people can play at
-one computer.
+It has one button. The longer you hold it, the farther the ball goes.
+
+Play starts the original. Everything that is different from it is a choice in
+Options, such as newer kinds of game.
 
 ## Start
 
@@ -24,10 +25,73 @@ and use:
 It speaks through JAWS, NVDA or another running screen reader, and uses
 Windows speech if there is none.
 
-New to the game? Open Practice, then Learn the sounds.
+New to the game? Open Help, then Learn the sounds.
 [ACCESSIBILITY.md](ACCESSIBILITY.md) teaches the whole game by ear.
 
 ## How to play
+
+The course is a line of 21 lights. From the tee there are 4 lights of fairway,
+then out of bounds. More fairway and water follow, then more fairway and sand.
+The green has 3 lights, and then comes the cup.
+
+Hold Space, and the power climbs from 1 to 11 lights. After 11 it starts at 1
+again. Let go, and the ball moves as many lights. Escape stops a stroke that
+you do not want.
+
+You hear a tick for each light of power, and every fifth is stronger. A tick
+also tells where the ball would stop: it is dry on the fairway, it splashes
+for water, hisses for sand, buzzes for out of bounds, and rings on the green.
+The cup is a high double bell.
+
+The ball flies over water, sand and out of bounds. Only the light where it
+stops counts. Water and out of bounds cost one more stroke. From out of bounds
+you go back to where you were, and from water one light. Out of the sand the
+ball goes only half as far.
+
+If a stroke is too long, the ball comes back from the cup. So the ball must
+stop right at the cup.
+
+There are nine holes, and par is 36. Holes of par 3 start at the second tee,
+near the water. After each hole press Space for the next one.
+
+To ask: D for the way to the cup, B for what lies ahead, L for where the ball
+lies, H for the hole, S for the score, and G for everything.
+
+| Key | What it does |
+|---|---|
+| Space bar | Hold it for the power, and let go to hit the ball. After a hole: go on. |
+| D | How far the cup is |
+| B | What lies ahead, and how far |
+| L | Where the ball lies |
+| H | The hole and its par |
+| S | Strokes |
+| G | Everything about the game |
+| Backspace | The last message again |
+| F1 | What to do now. Press it again for the full help page. |
+| Escape | Take back a stroke that has only begun, or stop the game and open the game menu |
+
+## Options
+
+- **Kind of game:** the original, or one of the newer kinds below
+- **Speed:** regular, half speed, 50 percent faster or super fast
+- **Golfers:** 1 or 2
+- **Distance by luck, as in 1978:** off or on
+- **Ticks tell where the ball would stop:** on or off
+
+Only games with the original's own choices, which are named first, count for
+its high scores.
+
+The sounds and speech for blind players are on at first. Turn them off in
+Settings, under Sounds for blind players, and only the sounds of the handheld
+are left.
+
+[RESEARCH.md](RESEARCH.md) says how the original was studied and what is not
+known.
+
+## How to play the new kinds
+
+Choose one in Options, under Kind of game. Their practice is there too, under
+Practice for the new kinds of game.
 
 1. Listen to the hole. Press H for the whole of it, or B to scan the ground
    along your aim.
@@ -41,7 +105,7 @@ a bell in it, and a mark on the screen. That power just reaches the cup, on
 flat ground and without wind. It does not know about water and sand on the
 way.
 
-## Keys
+## Keys of the new kinds
 
 | Key | What it does |
 |---|---|
@@ -64,7 +128,7 @@ way.
 
 The question keys never change the game and never count as a stroke.
 
-## Rules
+## Rules of the new kinds
 
 - Each swing is one stroke. A swing that you stop with Escape is none.
 - Twice as many lights go twice as far. After it lands, the ball rolls on for
@@ -87,7 +151,7 @@ The question keys never change the game and never count as a stroke.
 
 These are simple rules for a small game, not the official rules of golf.
 
-## Clubs
+## Clubs of the new kinds
 
 | Club | Full power |
 |---|---|
@@ -104,7 +168,7 @@ choose every time.
 
 The putter fits itself to the distance, so a short putt has small steps.
 
-## Kinds of rounds
+## The new kinds of rounds
 
 - **Nine holes:** the short course, par 36. You aim at one of three lanes.
   This is a good first game.
@@ -189,7 +253,10 @@ line](https://cli.github.com/).
 
 ## Files
 
-- `game.py`: the rules, with no sound, picture or keys
+- `classic.py`: the rules of the original, with no sound, picture or keys
+- `handheld.py`: the keys, words and sounds of the original
+- `original.py`: starts the original or a newer kind of game
+- `game.py`: the rules of the new kinds of game
 - `courses.py`: every hole, as numbers
 - `engine.py`: the steady clock under the rules
 - `main.py`: this game's keys, words and use of sounds
@@ -214,6 +281,5 @@ The installer also contains Python, pygame-ce (LGPL), numpy,
 accessible_output2 and other libraries under their own licenses. Their texts
 are in the `licenses` folder where the game is installed.
 
-This is a new game in the style of the late 1970s. It is not connected with
-Mattel or any other maker, and contains no part of their programs, manuals or
-artwork.
+This is a fan-made game. It is not connected with Bandai or Tandy, and
+contains no part of their programs, manuals, recordings or artwork.

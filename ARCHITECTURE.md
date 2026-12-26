@@ -6,17 +6,32 @@ everything else.
 | File | Job | Knows about |
 |---|---|---|
 | `engine.py` | equal steps of time, and the list of events | nothing else |
-| `game.py` | rules, times, chances | `engine.py` |
+| `classic.py` | rules of the original | `engine.py` |
+| `original.py` | starts the original or a newer kind, and what all originals share | `shell.py` |
+| `handheld.py` | keys, words and sounds of the original | `classic.py`, `original.py` |
+| `game.py` | rules of the new kinds of game | `engine.py` |
 | `waves.py` | tools for making sounds | nothing else |
 | `sounds.py` | this game's sounds | `waves.py` |
 | `panel.py` | lights, digits, menus and captions | nothing else |
-| `picture.py` | this game's field | `game.py`, `panel.py` |
+| `picture.py` | the pictures of all kinds | `classic.py`, `game.py`, `panel.py` |
 | `shell.py` | menus, speech, settings, sound channels, main loop | `sounds.py`, `panel.py` |
 | `main.py` | this game's keys, words, menus and use of sounds | all of them |
 
 `engine.py`, `waves.py`, `panel.py` and `shell.py` are the same, apart from
 small fixes, in LED Basketball, LED Sub Chase, LED Tank Battle, LED Bowling,
 LED Auto Race and LED Golf. Each game has its own copy, so each stands alone.
+
+## The original and the new kinds
+
+Play starts the kind of game chosen in Options, which is the original at
+first. While that is played, `App.original` is a `Handheld`. Methods of `App`
+marked `or_original` pass their work to it. Menus, settings, speech and sound
+are shared. `original.py` is the same in all games that have it.
+
+The channels in `App.ALWAYS` are the sounds of the handheld. They play even
+when the sounds for blind players are off.
+
+The rest of this page is about the new kinds.
 
 ## The game's state
 
