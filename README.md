@@ -198,6 +198,24 @@ The putter fits itself to the distance, so a short putt has small steps.
 - **Practice:** a guided first hole, swings, aiming, flat putts, sloped putts
   and trouble. Practice has no score.
 
+## Options of the extended games
+
+The Custom round uses these, and most of the practice uses Power climbs. The
+other rounds have settings of their own.
+
+- **Course:** nine holes; nine holes, challenge; eighteen holes. At first nine
+  holes.
+- **Players:** 1, 2, 3 or 4. At first 1.
+- **Power climbs:** slow; regular; fast. At first regular.
+- **Bell at the cup's power:** on at first
+- **Choose clubs:** myself; for me. At first myself.
+- **Wind:** off at first
+- **A hole ends at:** 3 over par; 5 over par; 10 over par. At first 5 over
+  par.
+- **Two players count:** strokes; holes won. At first strokes.
+- **Practice:** Guided first hole; Swings; Aiming; Flat putts; Sloped putts;
+  Trouble; Practice guide.
+
 ## Settings
 
 The game remembers your choices and high scores in `%APPDATA%\LED Golf`.
