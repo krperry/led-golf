@@ -30,8 +30,9 @@ While the original is played, `App.original` is a `Handheld`. Methods of `App`
 marked `or_original` pass their work to it. Menus, settings, speech and sound
 are shared. `original.py` is the same in all games that have it.
 
-The channels in `App.ALWAYS` are the sounds of the handheld. They play even
-when the sounds for blind players are off.
+The channels in `App.ALWAYS` are the sounds of the handheld. The
+option Game sounds turns them off. All other channels are for blind players
+and have their own option.
 
 The rest of this page is about the extended games.
 
