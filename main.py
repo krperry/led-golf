@@ -113,7 +113,7 @@ def daily_course(day):
 
 class App(OriginalFirst, Shell):
     NAME = "LED Golf"
-    VERSION = "1.3.0"                    # keep the same as pyproject.toml
+    VERSION = "1.4.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "aim": "Aim and power volume", "ball": "Ball volume",
         "ground": "Ground volume", "arcade": "Score volume"}
