@@ -218,9 +218,10 @@ other rounds have settings of their own.
 
 ## Game controller
 
-A game controller works as soon as you connect it. You never need one. The
-names are those of an Xbox controller. On a PlayStation controller, A is
-Cross, B is Circle, X is Square and Y is Triangle.
+You can play with a game controller, but you never need one. Turn on Game
+controllers in Settings, and it works as soon as you connect it. The names are
+those of an Xbox controller. On a PlayStation controller, A is Cross, B is
+Circle, X is Square and Y is Triangle.
 
 ### The original game
 
@@ -271,7 +272,7 @@ Cross, B is Circle, X is Square and Y is Triangle.
 | Back | Help. |
 
 The controller vibrates with what happens in the game, if it can. Controller
-vibration, in Settings, turns that on or off for all LED games.
+vibration, in Settings, turns that on or off.
 
 ## Settings
 
