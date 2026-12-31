@@ -52,10 +52,10 @@ HELP = [
     "The game hands you a club that gets there. Up and Down Arrow choose "
     "another one. A longer club goes farther for each light. On the long "
     "course, wind moves the ball while it flies.",
-    "To ask: H for the hole, L for your lie, D for the cup, C for the club, "
-    "B for the scan, W for wind and slope, S for the score, Tab for the "
-    "score card, G for everything. Backspace says the last message again. "
-    "F1 tells you what to do now.",
+    "To ask: H for the hole, L for your lie, D for the cup, C for the club, B "
+    "for the scan, W for wind and slope, S for the score, Tab for the score "
+    "card, G for everything. Backspace or Grave, the key above Tab, says the "
+    "last message again. F1 tells you what to do now.",
 ]
 GUIDE = [
     "Start with Learn the sounds. Then play the Guided first hole. It tells "
@@ -113,7 +113,7 @@ def daily_course(day):
 
 class App(OriginalFirst, Shell):
     NAME = "LED Golf"
-    VERSION = "1.5.0"                    # keep the same as pyproject.toml
+    VERSION = "1.6.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "aim": "Aim and power volume", "ball": "Ball volume",
         "ground": "Ground volume", "arcade": "Score volume"}

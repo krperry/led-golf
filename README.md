@@ -66,7 +66,7 @@ lies, H for the hole, S for the score, and G for everything.
 | H | The hole and its par |
 | S | Strokes |
 | G | Everything about the game |
-| Backspace | The last message again |
+| Backspace, or Grave (`) | The last message again |
 | F1 | What to do now. Press it again for the full help page. |
 | Escape | Take back a stroke that has only begun, or stop the game and open the game menu |
 
@@ -136,7 +136,7 @@ way.
 | S | Score |
 | Tab | The score card |
 | G | Everything |
-| Backspace | The last message again |
+| Backspace, or Grave (`) | The last message again |
 | F1 | What to do now. Press it again for the full help page. |
 
 The question keys never change the game and never count as a stroke.
